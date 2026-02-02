@@ -1,0 +1,15 @@
+# Save this as: render.yaml
+
+services:
+  - type: web
+    name: waha-server
+    runtime: docker
+    region: ohio
+    plan: free
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: WAHA_SWAGGER_ENABLED
+        value: "true"
+      - key: WAHA_API_PORT
+        value: "3000"

@@ -1,0 +1,17 @@
+# Save this as: docker-compose.yml
+
+version: '3.8'
+
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: waha-container
+    ports:
+      - "3000:3000"
+    environment:
+      - WAHA_SWAGGER_ENABLED=true
+      - WAHA_API_PORT=3000
+    volumes:
+      - ./sessions:/app/sessions
+      - ./storage:/app/storage
+    restart: unless-stopped
